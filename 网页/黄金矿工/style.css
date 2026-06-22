@@ -1,0 +1,123 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.game-container {
+    background: #0f0f23;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    border: 2px solid #ffd700;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    background: #1a1a3e;
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ffd700;
+}
+
+.score-panel {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.label {
+    color: #ffd700;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+#score, #target, #time, #level {
+    color: #fff;
+    font-size: 20px;
+    font-weight: bold;
+    min-width: 40px;
+}
+
+#gameCanvas {
+    display: block;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #2d4a3e 0%, #1a2a20 50%, #0d1520 100%);
+    border: 2px solid #ffd700;
+    margin: 0 auto;
+}
+
+.game-footer {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 15px;
+}
+
+.btn {
+    padding: 12px 30px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #1a1a2e;
+    background: #ffd700;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+}
+
+.btn:hover {
+    background: #ffed4a;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.9);
+    color: #ffd700;
+    padding: 30px 50px;
+    border-radius: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    border: 3px solid #ffd700;
+    display: none;
+    text-align: center;
+    z-index: 100;
+}
+
+.message.show {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}

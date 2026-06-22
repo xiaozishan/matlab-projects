@@ -1,0 +1,10 @@
+a = 1;
+y_up = linspace(0.01, 1, 1000);  
+x_up = log((a + sqrt(a^2 - y_up.^2))./y_up) - sqrt(a^2 - y_up.^2);
+y_down = -y_up;  
+x_down = x_up;   
+plot(x_up, y_up, 'b', x_down, y_down, 'b', 'LineWidth', 1.5);
+axis equal;
+xlim([-2, 5]); 
+xlabel('x'); ylabel('y');
+grid on;

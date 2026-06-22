@@ -1,0 +1,5 @@
+f3=[1 2 0
+    2 2 -2
+    0 -2 3];
+format rational
+[V D]=eig(f3)

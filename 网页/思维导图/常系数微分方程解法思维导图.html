@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>常系数微分方程解法思维导图</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            padding: 30px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .mindmap {
+            display: flex;
+            justify-content: center;
+            overflow-x: auto;
+            padding: 20px 0;
+        }
+        
+        .tree {
+            font-family: 'Courier New', monospace;
+            white-space: pre;
+            line-height: 1.6;
+            font-size: 14px;
+            color: #2c3e50;
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .content-section {
+            margin-top: 40px;
+        }
+        
+        .section-title {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            margin: 20px 0 15px 0;
+            font-size: 1.4em;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        .subsection {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-left: 4px solid #3498db;
+            border-radius: 5px;
+        }
+        
+        .subsection h3 {
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        
+        .formula {
+            background: #ecf0f1;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 1.1em;
+        }
+        
+        .example {
+            background: #e8f5e8;
+            border: 1px solid #27ae60;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+        
+        .example h4 {
+            color: #27ae60;
+            margin-top: 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background: #34495e;
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:hover {
+            background: #f5f5f5;
+        }
+        
+        .nav-menu {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.95);
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            max-width: 250px;
+        }
+        
+        .nav-menu h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        
+        .nav-menu ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .nav-menu li {
+            margin: 8px 0;
+        }
+        
+        .nav-menu a {
+            color: #3498db;
+            text-decoration: none;
+            display: block;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-menu a:hover {
+            background: #3498db;
+            color: white;
+        }
+        
+        .summary {
+            background: linear-gradient(45deg, #f39c12, #e67e22);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 30px;
+            box-shadow: 0 5px 20px rgba(243, 156, 18, 0.3);
+        }
+        
+        .summary h3 {
+            margin-top: 0;
+            font-size: 1.5em;
+        }
+        
+        .highlight {
+            background: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .matrix {
+            display: inline-block;
+            padding: 10px;
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: static;
+                margin: 20px 0;
+                max-width: 100%;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>常系数微分方程解法思维导图</h1>
+        
+        <div class="mindmap">
+            <div class="tree">常系数微分方程解法
+├── 单个常系数线性微分方程
+│   ├── 一阶常系数线性微分方程
+│   │   ├── 齐次方程：ay' + by = 0
+│   │   │   ├── 特征方程：ar + b = 0
+│   │   │   ├── 特征根：r = -b/a
+│   │   │   └── 通解：y = Ce^(-b/a)x
+│   │   └── 非齐次方程：ay' + by = f(x)
+│   │       ├── 通解 = 齐次解 + 特解
+│   │       ├── 特解求法
+│   │       │   ├── 待定系数法
+│   │       │   └── 参数变易法
+│   │       └── 常见f(x)形式特解
+│   │           ├── f(x) = Pₙ(x) → y* = Qₙ(x)
+│   │           ├── f(x) = Ae^(kx) → y* = Be^(kx)
+│   │           └── f(x) = Acos(kx) + Bsin(kx) → y* = Ccos(kx) + Dsin(kx)
+│   ├── 二阶常系数线性微分方程
+│   │   ├── 齐次方程：ay'' + by' + cy = 0
+│   │   │   ├── 特征方程：ar² + br + c = 0
+│   │   │   ├── 判别式：Δ = b² - 4ac
+│   │   │   ├── 三种情况
+│   │   │   │   ├── Δ > 0：两个不同实根 r₁, r₂
+│   │   │   │   │   └── 通解：y = C₁e^(r₁x) + C₂e^(r₂x)
+│   │   │   │   ├── Δ = 0：重根 r₁ = r₂
+│   │   │   │   │   └── 通解：y = (C₁ + C₂x)e^(r₁x)
+│   │   │   │   └── Δ < 0：共轭复根 α ± βi
+│   │   │   │       └── 通解：y = e^(αx)(C₁cosβx + C₂sinβx)
+│   │   │   └── 解的性质
+│   │   │       ├── 线性无关性
+│   │   │       ├── 叠加原理
+│   │   │       └── 朗斯基行列式
+│   │   └── 非齐次方程：ay'' + by' + cy = f(x)
+│   │       ├── 通解 = 齐次解 + 特解
+│   │       ├── 特解求法
+│   │       │   ├── 待定系数法
+│   │       │   │   ├── 根据f(x)形式假设特解
+│   │       │   │   ├── 修正原则（与齐次解重复时乘以x）
+│   │       │   │   └── 常见情况处理
+│   │       │   └── 参数变易法
+│   │       │       ├── 设y* = v₁(x)y₁ + v₂(x)y₂
+│   │       │       ├── 求解方程组
+│   │       │       └── 积分求解
+│   │       └── 常见f(x)形式特解
+│   │           ├── 多项式：Pₙ(x)
+│   │           ├── 指数函数：Ae^(kx)
+│   │           ├── 三角函数：Acos(kx) + Bsin(kx)
+│   │           └── 混合形式
+│   └── 高阶常系数线性微分方程
+│       ├── 齐次方程：aₙy^(n) + ... + a₁y' + a₀y = 0
+│       │   ├── 特征方程：aₙrⁿ + ... + a₁r + a₀ = 0
+│       │   ├── 特征根与通解对应关系
+│       │   │   ├── 单实根r → Ce^(rx)
+│       │   │   ├── k重实根r → (C₁ + C₂x + ... + Cₖx^(k-1))e^(rx)
+│       │   │   ├── 单复根α±βi → e^(αx)(C₁cosβx + C₂sinβx)
+│       │   │   └── k重复根α±βi → e^(αx)[(C₁ + C₂x + ... + Cₖx^(k-1))cosβx + (D₁ + D₂x + ... + Dₖx^(k-1))sinβx]
+│       │   └── 通解构造
+│       └── 非齐次方程
+│           ├── 特解求法
+│           │   ├── 待定系数法
+│           │   └── 参数变易法
+│           └── 叠加原理应用
+├── 常系数线性微分方程组
+│   ├── 一阶常系数线性微分方程组
+│   │   ├── 齐次方程组：X' = AX
+│   │   │   ├── 矩阵形式
+│   │   │   │   ├── X = [x₁, x₂, ..., xₙ]ᵀ
+│   │   │   │   ├── A = [aᵢⱼ] (n×n常数矩阵)
+│   │   │   │   └── X' = [x₁', x₂', ..., xₙ']ᵀ
+│   │   │   ├── 特征值法求解
+│   │   │   │   ├── 特征方程：det(A - λI) = 0
+│   │   │   │   ├── 特征值：λ₁, λ₂, ..., λₙ
+│   │   │   │   └── 特征向量：v₁, v₂, ..., vₙ
+│   │   │   ├── 通解构造
+│   │   │   │   ├── 不同特征值：X = C₁e^(λ₁x)v₁ + C₂e^(λ₂x)v₂ + ... + Cₙe^(λₙx)vₙ
+│   │   │   │   ├── 重特征值：需要广义特征向量
+│   │   │   │   └── 复特征值：成对出现，用实部和虚部表示
+│   │   │   └── 解的性质
+│   │   │       ├── 线性无关性
+│   │   │       ├── 基本解矩阵
+│   │   │       └── 指数矩阵e^(Ax)
+│   │   └── 非齐次方程组：X' = AX + F(x)
+│   │       ├── 通解 = 齐次解 + 特解
+│   │       ├── 特解求法
+│   │       │   ├── 待定系数法
+│   │       │   │   ├── 根据F(x)形式假设特解
+│   │       │   │   └── 向量形式的待定系数
+│   │       │   ├── 参数变易法
+│   │       │   │   ├── 设X* = Φ(x)C(x)
+│   │       │   │   ├── 基本解矩阵Φ(x)
+│   │       │   │   └── C'(x) = Φ⁻¹(x)F(x)
+│   │       │   └── 拉普拉斯变换法
+│   │       │       ├── 适用于初值问题
+│   │       │       └── 系统性求解
+│   │       └── 常见F(x)形式
+│   │           ├── 常向量：F = b
+│   │           ├── 多项式向量：P(x)
+│   │           ├── 指数向量：e^(kx)b
+│   │           └── 三角向量：cos(kx)b + sin(kx)c
+│   ├── 高阶常系数线性微分方程组
+│   │   ├── 转化为一阶方程组
+│   │   │   ├── 引入新变量
+│   │   │   ├── 构造增广系统
+│   │   │   └── 应用一阶方程组解法
+│   │   ├── 特殊形式直接解法
+│   │   │   ├── 对称矩阵系统
+│   │   │   ├── 可对角化系统
+│   │   │   └── 约当标准形
+│   │   └── 耦合与解耦
+│   │       ├── 强耦合系统
+│   │       ├── 弱耦合系统
+│   │       └── 解耦技巧
+│   └── 常系数线性微分方程组的特殊解法
+│       ├── 消元法
+│       │   ├── 逐步消元
+│       │   ├── 降阶处理
+│       │   └── 回代求解
+│       ├── 算子解法
+│       │   ├── 微分算子
+│       │   ├── 算子运算
+│       │   └── 逆算子求解
+│       ├── 拉普拉斯变换法
+│       │   ├── 变换性质
+│       │   ├── 传递函数
+│       │   └── 逆变换求解
+│       └── 矩阵指数法
+│           ├── e^(Ax)的计算
+│           ├── 凯莱-哈密顿定理
+│           └── 级数展开法
+└── 解法技巧与注意事项
+    ├── 初始条件应用
+    │   ├── 单个方程：确定常数C₁, C₂, ...
+    │   ├── 方程组：确定向量常数C₁, C₂, ...
+    │   └── 验证解的正确性
+    ├── 特殊情况处理
+    │   ├── 降阶法
+    │   ├── 变量替换
+    │   ├── 积分因子法
+    │   └── 解耦技巧
+    ├── 数值解法
+    │   ├── 欧拉方法
+    │   ├── 龙格-库塔方法
+    │   └── 线性多步法
+    └── 实际应用
+        ├── 物理系统建模
+        │   ├── 多体振动
+        │   ├── 耦合振子
+        │   └── 波动方程
+        ├── 电路分析
+        │   ├── 多回路电路
+        │   ├── 滤波器网络
+        │   └── 传输线
+        ├── 控制系统
+        │   ├── 状态空间模型
+        │   ├── 传递函数矩阵
+        │   └── 稳定性分析
+        └── 生物模型
+            ├── 种群动力学
+            ├── 流行病模型
+            └── 生态系统</div>
+        </div>
+        
+        <div class="nav-menu">
+            <h3>快速导航</h3>
+            <ul>
+                <li><a href="#section1">一阶常系数线性微分方程</a></li>
+                <li><a href="#section2">二阶常系数线性微分方程</a></li>
+                <li><a href="#section3">高阶常系数线性微分方程</a></li>
+                <li><a href="#section4">一阶常系数线性微分方程组</a></li>
+                <li><a href="#section5">高阶常系数线性微分方程组</a></li>
+                <li><a href="#section6">特殊解法</a></li>
+                <li><a href="#examples">例题解析</a></li>
+                <li><a href="#summary">总结</a></li>
+            </ul>
+        </div>
+        
+        <div class="content-section">
+            <div id="section1" class="subsection">
+                <h3>一阶常系数线性微分方程</h3>
+                
+                <h4>齐次方程</h4>
+                <div class="formula">
+                    $$ay' + by = 0, \quad a \neq 0$$
+                </div>
+                
+                <p><strong>解法步骤：</strong></p>
+                <ol>
+                    <li>分离变量：$$\frac{dy}{y} = -\frac{b}{a}dx$$</li>
+                    <li>两边积分：$$\ln|y| = -\frac{b}{a}x + C_1$$</li>
+                    <li>整理得通解：$$y = Ce^{-\frac{b}{a}x}$$，其中 $C = \pm e^{C_1}$</li>
+                </ol>
+                
+                <h4>非齐次方程</h4>
+                <div class="formula">
+                    $$ay' + by = f(x)$$
+                </div>
+                
+                <p><strong>通解结构：</strong>$$y = y_h + y_p$$</p>
+                
+                <p>其中：
+                <ul>
+                    <li>$y_h = Ce^{-\frac{b}{a}x}$ 为对应的齐次方程通解</li>
+                    <li>$y_p$ 为非齐次方程的特解</li>
+                </ul></p>
+                
+                <div class="highlight">
+                    <h4>待定系数法：</h4>
+                    <p>根据 $f(x)$ 的形式假设特解：</p>
+                    <table>
+                        <tr>
+                            <th>$f(x)$ 形式</th>
+                            <th>特解假设 $y_p$</th>
+                        </tr>
+                        <tr>
+                            <td>$P_n(x)$（n次多项式）</td>
+                            <td>$Q_n(x)$（n次多项式）</td>
+                        </tr>
+                        <tr>
+                            <td>$Ae^{kx}$</td>
+                            <td>$Be^{kx}$（k不是特征根时）</td>
+                        </tr>
+                        <tr>
+                            <td>$A\cos(kx) + B\sin(kx)$</td>
+                            <td>$C\cos(kx) + D\sin(kx)$</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            
+            <div id="section2" class="subsection">
+                <h3>二阶常系数线性微分方程</h3>
+                
+                <h4>齐次方程</h4>
+                <div class="formula">
+                    $$ay'' + by' + cy = 0, \quad a \neq 0$$
+                </div>
+                
+                <p><strong>特征方程法：</strong></p>
+                <ol>
+                    <li>写出特征方程：$$ar^2 + br + c = 0$$</li>
+                    <li>求特征根：$$r_{1,2} = \frac{-b \pm \sqrt{b^2-4ac}}{2a}$$</li>
+                    <li>根据特征根情况写出通解：</li>
+                </ol>
+                
+                <div class="highlight">
+                    <h4>三种情况：</h4>
+                    <p><strong>情况1：</strong>$\Delta = b^2 - 4ac > 0$（两个不同实根）</p>
+                    <div class="formula">通解：$$y = C_1e^{r_1x} + C_2e^{r_2x}$$</div>
+                    
+                    <p><strong>情况2：</strong>$\Delta = b^2 - 4ac = 0$（重根）</p>
+                    <div class="formula">通解：$$y = (C_1 + C_2x)e^{r_1x}$$</div>
+                    
+                    <p><strong>情况3：</strong>$\Delta = b^2 - 4ac < 0$（共轭复根）</p>
+                    <p>设 $r_{1,2} = \alpha \pm \beta i$</p>
+                    <div class="formula">通解：$$y = e^{\alpha x}(C_1\cos\beta x + C_2\sin\beta x)$$</div>
+                </div>
+                
+                <h4>非齐次方程</h4>
+                <div class="formula">
+                    $$ay'' + by' + cy = f(x)$$
+                </div>
+                
+                <p><strong>通解结构：</strong>$$y = y_h + y_p$$</p>
+                
+                <div class="highlight">
+                    <h4>待定系数法应用：</h4>
+                    <table>
+                        <tr>
+                            <th>$f(x)$ 形式</th>
+                            <th>特解假设 $y_p$</th>
+                            <th>修正条件</th>
+                        </tr>
+                        <tr>
+                            <td>$P_n(x)$</td>
+                            <td>$x^kQ_n(x)$</td>
+                            <td>k=0,1,2（0,1,2分别对应特征根0的重数）</td>
+                        </tr>
+                        <tr>
+                            <td>$Ae^{\lambda x}$</td>
+                            <td>$x^kBe^{\lambda x}$</td>
+                            <td>k=0,1,2（0,1,2分别对应特征根λ的重数）</td>
+                        </tr>
+                        <tr>
+                            <td>$A\cos\omega x + B\sin\omega x$</td>
+                            <td>$x^k(C\cos\omega x + D\sin\omega x)$</td>
+                            <td>k=0,1（0,1分别对应特征根±ωi的重数）</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            
+            <div id="section3" class="subsection">
+                <h3>高阶常系数线性微分方程</h3>
+                
+                <h4>齐次方程</h4>
+                <div class="formula">
+                    $$a_ny^{(n)} + a_{n-1}y^{(n-1)} + \cdots + a_1y' + a_0y = 0$$
+                </div>
+                
+                <p><strong>特征方程：</strong>$$a_nr^n + a_{n-1}r^{n-1} + \cdots + a_1r + a_0 = 0$$</p>
+                
+                <div class="highlight">
+                    <h4>通解构造原则：</h4>
+                    <ul>
+                        <li>每个特征根对应通解中的一项</li>
+                        <li>重根需要乘以 $x$ 的相应幂次</li>
+                        <li>复根成对出现，用三角函数表示</li>
+                    </ul>
+                    
+                    <p><strong>特征根与通解对应关系：</strong></p>
+                    <ul>
+                        <li>单实根 $r$ → $Ce^{rx}$</li>
+                        <li>k重实根 $r$ → $(C_1 + C_2x + \cdots + C_kx^{k-1})e^{rx}$</li>
+                        <li>单复根 $\alpha \pm \beta i$ → $e^{\alpha x}(C_1\cos\beta x + C_2\sin\beta x)$</li>
+                        <li>k重复根 $\alpha \pm \beta i$ → $e^{\alpha x}[(C_1 + C_2x + \cdots + C_kx^{k-1})\cos\beta x + (D_1 + D_2x + \cdots + D_kx^{k-1})\sin\beta x]$</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div id="section4" class="subsection">
+                <h3>一阶常系数线性微分方程组</h3>
+                
+                <h4>齐次方程组</h4>
+                <div class="formula">
+                    $$\mathbf{X}' = A\mathbf{X}$$
+                </div>
+                
+                <p>其中：</p>
+                <div class="matrix">
+                    $$\mathbf{X} = \begin{bmatrix} x_1 \\ x_2 \\ \vdots \\ x_n \end{bmatrix}, \quad 
+                    A = \begin{bmatrix} a_{11} & a_{12} & \cdots & a_{1n} \\ a_{21} & a_{22} & \cdots & a_{2n} \\ \vdots & \vdots & \ddots & \vdots \\ a_{n1} & a_{n2} & \cdots & a_{nn} \end{bmatrix}$$
+                </div>
+                
+                <p><strong>特征值法求解：</strong></p>
+                <ol>
+                    <li><strong>求特征值</strong>：解特征方程 $$\det(A - \lambda I) = 0$$</li>
+                    <li><strong>求特征向量</strong>：对每个特征值 $\lambda_i$，求解 $$(A - \lambda_i I)\mathbf{v}_i = \mathbf{0}$$</li>
+                    <li><strong>构造通解</strong>：
+                        <ul>
+                            <li><strong>不同特征值</strong>：$$\mathbf{X} = C_1e^{\lambda_1 x}\mathbf{v}_1 + C_2e^{\lambda_2 x}\mathbf{v}_2 + \cdots + C_ne^{\lambda_n x}\mathbf{v}_n$$</li>
+                            <li><strong>重特征值</strong>：需要广义特征向量</li>
+                            <li><strong>复特征值</strong>：若 $\lambda = \alpha \pm \beta i$，则解为 $$e^{\alpha x}[\mathbf{C}_1\cos\beta x + \mathbf{C}_2\sin\beta x]$$</li>
+                        </ul>
+                    </li>
+                </ol>
+                
+                <h4>非齐次方程组</h4>
+                <div class="formula">
+                    $$\mathbf{X}' = A\mathbf{X} + \mathbf{F}(x)$$
+                </div>
+                
+                <p><strong>通解结构：</strong>$$\mathbf{X} = \mathbf{X}_h + \mathbf{X}_p$$</p>
+                
+                <div class="highlight">
+                    <h4>参数变易法：</h4>
+                    <p>设特解 $\mathbf{X}_p = \Phi(x)\mathbf{C}(x)$</p>
+                    <p>其中 $\mathbf{C}'(x) = \Phi^{-1}(x)\mathbf{F}(x)$</p>
+                    <p>积分得：$$\mathbf{C}(x) = \int \Phi^{-1}(x)\mathbf{F}(x)dx$$</p>
+                </div>
+            </div>
+            
+            <div id="section5" class="subsection">
+                <h3>高阶常系数线性微分方程组</h3>
+                
+                <p><strong>转化为一阶方程组：</strong></p>
+                <p>对于高阶方程组，可通过引入新变量转化为一阶方程组。</p>
+                
+                <div class="example">
+                    <h4>示例：二阶方程组</h4>
+                    <div class="formula">
+                        $$
+                        \begin{cases}
+                        x'' = a_{11}x + a_{12}y + a_{13}x' + a_{14}y' \\
+                        y'' = a_{21}x + a_{22}y + a_{23}x' + a_{24}y'
+                        \end{cases}
+                        $$
+                    </div>
+                    
+                    <p>令 $x_1 = x, x_2 = x', x_3 = y, x_4 = y'$，则转化为一阶方程组：</p>
+                    <div class="formula">
+                        $$
+                        \begin{bmatrix} x_1' \\ x_2' \\ x_3' \\ x_4' \end{bmatrix} = 
+                        \begin{bmatrix} 
+                        0 & 1 & 0 & 0 \\
+                        a_{11} & a_{13} & a_{12} & a_{14} \\
+                        0 & 0 & 0 & 1 \\
+                        a_{21} & a_{23} & a_{22} & a_{24}
+                        \end{bmatrix}
+                        \begin{bmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{bmatrix}
+                        $$
+                    </div>
+                </div>
+            </div>
+            
+            <div id="section6" class="subsection">
+                <h3>特殊解法</h3>
+                
+                <div class="highlight">
+                    <h4>消元法：</h4>
+                    <p>通过代数运算逐步消去某些未知函数，降低方程组的阶数。</p>
+                    
+                    <h4>算子解法：</h4>
+                    <p>引入微分算子 $D = \frac{d}{dx}$，将方程组表示为算子形式，利用算子运算求解。</p>
+                    
+                    <h4>拉普拉斯变换法：</h4>
+                    <p>对整个方程组进行拉普拉斯变换，在复频域中求解，再进行逆变换。</p>
+                    
+                    <h4>矩阵指数法：</h4>
+                    <p>利用矩阵指数 $e^{Ax}$ 直接求解齐次方程组。</p>
+                </div>
+            </div>
+            
+            <div id="examples" class="subsection">
+                <h3>例题解析</h3>
+                
+                <div class="example">
+                    <h4>例1：一阶方程组（不同特征值）</h4>
+                    <p>求解：
+                    $$
+                    \begin{cases}
+                    x' = 2x + y \\
+                    y' = x + 2y
+                    \end{cases}
+                    $$</p>
+                    
+                    <p><strong>解：</strong></p>
+                    <p>矩阵形式：$$\mathbf{X}' = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}\mathbf{X}$$</p>
+                    
+                    <p>特征方程：$\det\begin{bmatrix} 2-\lambda & 1 \\ 1 & 2-\lambda \end{bmatrix} = (2-\lambda)^2 - 1 = 0$</p>
+                    
+                    <p>特征值：$\lambda_1 = 3, \lambda_2 = 1$</p>
+                    
+                    <p>特征向量：
+                    <ul>
+                        <li>$\lambda_1 = 3$：$\mathbf{v}_1 = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$</li>
+                        <li>$\lambda_2 = 1$：$\mathbf{v}_2 = \begin{bmatrix} 1 \\ -1 \end{bmatrix}$</li>
+                    </ul></p>
+                    
+                    <p>通解：$$\mathbf{X} = C_1e^{3x}\begin{bmatrix} 1 \\ 1 \end{bmatrix} + C_2e^{x}\begin{bmatrix} 1 \\ -1 \end{bmatrix}$$</p>
+                    
+                    <p>即：
+                    $$
+                    \begin{cases}
+                    x = C_1e^{3x} + C_2e^{x} \\
+                    y = C_1e^{3x} - C_2e^{x}
+                    \end{cases}
+                    $$</p>
+                </div>
+                
+                <div class="example">
+                    <h4>例2：二阶齐次方程（复根）</h4>
+                    <p>求解：$$y'' + 2y' + 5y = 0$$</p>
+                    
+                    <p><strong>解：</strong></p>
+                    <p>特征方程：$$r^2 + 2r + 5 = 0$$</p>
+                    
+                    <p>特征根：$$r = \frac{-2 \pm \sqrt{4-20}}{2} = -1 \pm 2i$$</p>
+                    
+                    <p>通解：$$y = e^{-x}(C_1\cos2x + C_2\sin2x)$$</p>
+                </div>
+                
+                <div class="example">
+                    <h4>例3：非齐次方程组</h4>
+                    <p>求解：
+                    $$
+                    \begin{cases}
+                    x' = 2x + y + e^x \\
+                    y' = x + 2y
+                    \end{cases}
+                    $$</p>
+                    
+                    <p><strong>解：</strong></p>
+                    <p>齐次通解（由例1）：$$\mathbf{X}_h = C_1e^{3x}\begin{bmatrix} 1 \\ 1 \end{bmatrix} + C_2e^{x}\begin{bmatrix} 1 \\ -1 \end{bmatrix}$$</p>
+                    
+                    <p>设特解：$$\mathbf{X}_p = e^{x}\begin{bmatrix} a \\ b \end{bmatrix}$$</p>
+                    
+                    <p>代入得：$$\begin{bmatrix} a \\ b \end{bmatrix} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}\begin{bmatrix} a \\ b \end{bmatrix} + \begin{bmatrix} 1 \\ 0 \end{bmatrix}$$</p>
+                    
+                    <p>解得：$a = -\frac{1}{2}, b = \frac{1}{2}$</p>
+                    
+                    <p>特解：$$\mathbf{X}_p = e^{x}\begin{bmatrix} -\frac{1}{2} \\ \frac{1}{2} \end{bmatrix}$$</p>
+                    
+                    <p>通解：$$\mathbf{X} = C_1e^{3x}\begin{bmatrix} 1 \\ 1 \end{bmatrix} + C_2e^{x}\begin{bmatrix} 1 \\ -1 \end{bmatrix} + e^{x}\begin{bmatrix} -\frac{1}{2} \\ \frac{1}{2} \end{bmatrix}$$</p>
+                </div>
+            </div>
+            
+            <div id="summary" class="summary">
+                <h3>总结</h3>
+                <p>常系数微分方程（组）的求解核心是：</p>
+                
+                <h4>1. 单个方程：</h4>
+                <ul>
+                    <li>齐次方程：使用特征方程法</li>
+                    <li>非齐次方程：通解 = 齐次解 + 特解</li>
+                </ul>
+                
+                <h4>2. 方程组：</h4>
+                <ul>
+                    <li>齐次方程组：特征值法，构造基本解矩阵</li>
+                    <li>非齐次方程组：参数变易法或待定系数法</li>
+                </ul>
+                
+                <h4>3. 高阶问题：</h4>
+                <ul>
+                    <li>转化为一阶方程组</li>
+                    <li>利用矩阵理论和线性代数工具</li>
+                </ul>
+                
+                <h4>4. 实际应用：</h4>
+                <ul>
+                    <li>物理系统建模</li>
+                    <li>控制系统分析</li>
+                    <li>电路网络分析</li>
+                </ul>
+                
+                <p>掌握这些方法和技巧，可以系统地解决各种常系数微分方程（组）问题。</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // MathJax配置
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+</body>
+</html>

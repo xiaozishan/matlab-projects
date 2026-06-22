@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>黄金矿工</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <div class="score-panel">
+                <span class="label">得分:</span>
+                <span id="score">0</span>
+            </div>
+            <div class="score-panel">
+                <span class="label">目标:</span>
+                <span id="target">500</span>
+            </div>
+            <div class="score-panel">
+                <span class="label">时间:</span>
+                <span id="time">60</span>
+                <span class="label">秒</span>
+            </div>
+            <div class="score-panel">
+                <span class="label">关卡:</span>
+                <span id="level">1</span>
+            </div>
+        </div>
+        
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        
+        <div class="game-footer">
+            <button id="startBtn" class="btn">开始游戏</button>
+            <button id="restartBtn" class="btn" style="display: none;">重新开始</button>
+        </div>
+        
+        <div id="message" class="message"></div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>

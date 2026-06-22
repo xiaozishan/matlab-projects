@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>AI Agents in Higher Education Presentation</title>
+
+    <!-- Reveal.js Base Styles -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+    <!-- Theme: Simple/Academic -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/white.min.css" id="theme">
+    <!-- Highlight.js for Code -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/highlight/monokai.min.css">
+
+    <style>
+        :root {
+            --r-main-font: 'Inter', system-ui, -apple-system, sans-serif;
+            --r-heading-font: 'Inter', system-ui, -apple-system, sans-serif;
+            --r-link-color: #2563eb;
+            --r-selection-background: #bfdbfe;
+        }
+
+        .reveal .slides section {
+            text-align: left;
+            padding: 40px;
+        }
+
+        .reveal h1, .reveal h2, .reveal h3 {
+            text-transform: none;
+            color: #1e3a8a; /* Deep Navy */
+            text-align: center;
+        }
+
+        .reveal h1 { font-size: 2.2em; margin-bottom: 0.5em; }
+        .reveal h2 { border-bottom: 2px solid #e5e7eb; padding-bottom: 10px; margin-bottom: 30px; font-size: 1.6em; }
+
+        .slide-footer {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.5em;
+            color: #94a3b8;
+            width: 100%;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+
+        .stat-value {
+            display: block;
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .stat-label {
+            font-size: 0.8em;
+            color: #64748b;
+        }
+
+        .highlight-box {
+            background: #eff6ff;
+            border-left: 5px solid #2563eb;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- Slide 1: Title -->
+            <section data-background-gradient="linear-gradient(to bottom, #ffffff, #f0f4ff)">
+                <div style="text-align: center; margin-top: 50px;">
+                    <p style="color: #2563eb; font-weight: bold; margin-bottom: 0;">RESEARCH PRESENTATION</p>
+                    <h1>The Current Status and Future Trends of AI Agents in Higher Education</h1>
+                    <p style="font-size: 1.1em; color: #475569;">A Systematic Review of Open-Source Frameworks and Instructional Integration</p>
+                    <div style="margin-top: 100px; border-top: 1px solid #cbd5e1; display: inline-block; padding-top: 20px; width: 60%;">
+                        <p><strong>Presenter:</strong> [Your Name]</p>
+                        <p style="font-size: 0.8em; color: #64748b;">Navigating OpenClaw and Beyond</p>
+                    </div>
+                </div>
+
+                <aside class="notes">
+                    (0:00-0:30)
+                    "Good morning/afternoon everyone. Today, I will be presenting my research project titled 'The Current Status and Future Trends of AI Agents in Higher Education.' My study specifically focuses on the integration of open-source frameworks, such as OpenClaw, and how they are reshaping the instructional landscape of modern universities. Over the next few minutes, I will walk you through the motivation behind this study, the current gaps in existing research, and the methodology I’ve designed to investigate these trends."
+                </aside>
+            </section>
+
+            <!-- Slide 2: Background -->
+            <section>
+                <h2>Research Background</h2>
+                <p>The proliferation and impact of AI Agents (e.g., OpenClaw) in university ecosystems.</p>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-value">89%</span>
+                        <span class="stat-label">Penetration in Top-tier Universities</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">2025</span>
+                        <span class="stat-label">"AI + Education" Action Plan</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">Massive</span>
+                        <span class="stat-label">Scale vs. Personalization Shift</span>
+                    </div>
+                </div>
+
+                <ul style="margin-top: 30px;">
+                    <li><strong>High Adoption:</strong> Universal presence in "Double First-Class" institutions.</li>
+                    <li><strong>Policy Driven:</strong> National frameworks mandating digital transformation.</li>
+                    <li><strong>Personalization:</strong> Bridging the gap between scale and individual needs.</li>
+                </ul>
+
+                <aside class="notes">
+                    (0:30-1:30)
+                    "Why AI Agents? We are witnessing a massive shift. My research highlights that in top-tier universities, the penetration rate has already hit 89%. However, adoption isn't just about presence—it's about purpose. I chose this topic because there is a fundamental contradiction in higher education right now: we need to scale education to more students while simultaneously providing more personalized attention. AI agents, particularly modular frameworks like OpenClaw, offer a potential solution by automating task execution and providing multimodal interaction. I want to find out how these tools are actually being used beyond simple Q&A bots and what the real impact is on academic performance and student cognition."
+                </aside>
+            </section>
+
+            <!-- Slide 3: Research Questions -->
+            <section>
+                <h2>Research Questions</h2>
+                <div class="highlight-box">
+                    <ol>
+                        <li><strong>Instructional Modes:</strong> How do AI agents (Embedded vs. Parallel vs. Reconstructive) differ in their impact on academic performance?</li>
+                        <li style="margin-top: 15px;"><strong>Disciplinary Disparity:</strong> Why is the innovative application rate in STEM (11%) significantly higher than in Humanities (3%)?</li>
+                        <li style="margin-top: 15px;"><strong>The Cognitive Paradox:</strong> How can we balance a 29% increase in metacognitive ability with the 31% risk of 'cognitive outsourcing'?</li>
+                    </ol>
+                </div>
+
+                <aside class="notes">
+                    (1:30-2:30)
+                    "To guide this study, I’ve formulated three primary research questions. First, I want to compare instructional modes—specifically looking at why the 'reconstructive mode' yields a 31% improvement in performance but remains hard to implement. Second, I'm investigating the disciplinary gap between STEM and the humanities. Finally, I'm addressing the 'Cognitive Paradox': while these tools help students think about their own learning, there is a significant risk of students simply 'outsourcing' their thinking to the AI. My goal is to find the boundary conditions for effective integration."
+                </aside>
+            </section>
+
+            <!-- Slide 4: Literature Review - Studies -->
+            <section>
+                <h2>Literature Review: Previous Studies</h2>
+                <div style="display: flex; gap: 30px; align-items: flex-start;">
+                    <div style="flex: 1;">
+                        <ul style="line-height: 1.8;">
+                            <li><strong>Technical Frameworks:</strong> Modular architectures and agent logic [1].</li>
+                            <li><strong>Policy:</strong> Ministry of Education 2025 Implementation [2].</li>
+                            <li><strong>Global Stats:</strong> ISTE 2026 adoption reports [3].</li>
+                            <li><strong>Faculty Readiness:</strong> Stanford 2026 Assessment of training gaps [5].</li>
+                        </ul>
+                    </div>
+                    <div style="flex: 0.8; background: #f1f5f9; padding: 20px; border-radius: 8px; font-style: italic; color: #475569; font-size: 0.85em;">
+                        "Current studies are largely reactive, focusing on the arrival of technology rather than its deep pedagogical integration."
+                    </div>
+                </div>
+
+                <aside class="notes">
+                    (2:30-3:30)
+                    "In my review of existing literature, I found that current studies are largely reactive. We have excellent data on policy—such as the 2025 Action Plan—and we have broad statistics from organizations like ISTE showing that nearly half of global top-tier universities are using these systems. We also have critical feedback from faculty; for instance, the Stanford 2026 report shows that 62% of professors feel they lack the training to use these tools effectively. These studies give us a 'bird's-eye view' of the technology's arrival."
+                </aside>
+            </section>
+
+            <!-- Slide 5: Gaps -->
+            <section>
+                <h2>Literature Gaps & Limitations</h2>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div style="border: 1px solid #fee2e2; background: #fff5f5; padding: 15px; border-radius: 8px;">
+                        <strong style="color: #dc2626;">The "Single-Tech" Trap</strong>
+                        <p style="font-size: 0.8em; margin-top: 5px;">Focus on isolated tasks (grading) vs. full-chain integration.</p>
+                    </div>
+                    <div style="border: 1px solid #e0f2fe; background: #f0f9ff; padding: 15px; border-radius: 8px;">
+                        <strong style="color: #0284c7;">Fragmented Understanding</strong>
+                        <p style="font-size: 0.8em; margin-top: 5px;">Lack of systematic overviews of frameworks like OpenClaw.</p>
+                    </div>
+                    <div style="border: 1px solid #fef3c7; background: #fffbeb; padding: 15px; border-radius: 8px;">
+                        <strong style="color: #d97706;">Outcome Inconsistency</strong>
+                        <p style="font-size: 0.8em; margin-top: 5px;">Absence of robust interdisciplinary comparisons.</p>
+                    </div>
+                    <div style="border: 1px solid #f3e8ff; background: #faf5ff; padding: 15px; border-radius: 8px;">
+                        <strong style="color: #9333ea;">Ethical Void</strong>
+                        <p style="font-size: 0.8em; margin-top: 5px;">No framework for "cognitive outsourcing" risks.</p>
+                    </div>
+                </div>
+
+                <aside class="notes">
+                    (3:30-4:30)
+                    "However, there are three major gaps I've identified. First, most literature suffers from the 'Single-Tech Trap'—focusing on one specific tool like an automated grader. There is very little research on the 'full-chain' application of agents that assist from planning to assessment. Second, the organizational characteristics of universities—how departments actually adopt technology—are often ignored. Lastly, the 'cognitive outsourcing' risk I mentioned earlier is documented but not solved. My research aims to fill these gaps by looking at the systematic framework of OpenClaw as a case study for full-chain integration."
+                </aside>
+            </section>
+
+            <!-- Slide 6: Methodology -->
+            <section>
+                <h2>Methodology: Design & Data</h2>
+                <p><strong>Qualitative-Dominant Mixed Method</strong></p>
+                
+                <div style="margin-top: 20px;">
+                    <div style="margin-bottom: 20px;">
+                        <span style="background: #2563eb; color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.7em;">ACADEMIC</span>
+                        <p style="margin-top: 10px; font-size: 0.9em;"><strong>87 Valid Samples:</strong> Web of Science, Scopus, Google Scholar (2020-2026).</p>
+                    </div>
+                    
+                    <div>
+                        <span style="background: #10b981; color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.7em;">OPEN-SOURCE</span>
+                        <p style="margin-top: 10px; font-size: 0.9em;"><strong>Repository Analysis:</strong> Stars, Forks, Developer Logs, and Teaching derivative projects on GitHub/Hugging Face.</p>
+                    </div>
+                </div>
+
+                <aside class="notes">
+                    (4:30-5:30)
+                    "For my methodology, I am using a qualitative-dominant mixed-method approach. I believe that to understand AI agents, we cannot just look at academic papers; we must look at the code and the communities building them. My data comes from two streams: first, a systematic analysis of 87 core academic papers. Second, I am performing an 'Open-Source Repository Analysis' of the OpenClaw framework on GitHub. By looking at version iteration records and developer logs, we can see how the technology is evolving in real-time, which is something traditional literature reviews often miss."
+                </aside>
+            </section>
+
+            <!-- Slide 7: Methodology - Why -->
+            <section>
+                <h2>Innovation & Quality Control</h2>
+                <ul>
+                    <li><strong>Multi-source Data Triangulation:</strong> Cross-validating academic theory with practical developer data.</li>
+                    <li><strong>Thematic Coding:</strong> Inductive analysis via <strong>QSR NVivo 12</strong>.</li>
+                    <li><strong>Evolutionary Pathing:</strong> Analyzing repository iteration logs to reveal implementation gaps.</li>
+                    <li><strong>Rigorous Control:</strong> Two-person independent coding + transparent retrieval logs.</li>
+                </ul>
+                <div class="highlight-box" style="font-size: 0.8em; text-align: center;">
+                    "We move beyond static field experiments to analyze the <strong>real-time evolution</strong> of education tools."
+                </div>
+
+                <aside class="notes">
+                    (5:30-6:30)
+                    "Why this method? Most researchers use field experiments, but those are often limited to one classroom or one semester. My approach is innovative because it uses 'Data Triangulation.' I cross-validate academic findings with actual open-source activity. For example, if a paper claims AI agents are easy to use, but the GitHub logs show developers struggling with the modular architecture, I can identify a 'practical implementation gap.' Using NVivo 12, I can code these themes systematically to ensure that the final framework I propose is both theoretically sound and practically viable."
+                </aside>
+            </section>
+
+            <!-- Slide 8: Conclusion -->
+            <section data-background-color="#1e3a8a">
+                <div style="color: white; text-align: center;">
+                    <h2 style="color: white; border-bottom: 2px solid rgba(255,255,255,0.2);">Conclusion & Outlook</h2>
+                    <div style="margin-top: 40px; font-size: 1.2em;">
+                        <p><strong>From Penetration to Integration</strong></p>
+                    </div>
+                    <ul style="display: inline-block; text-align: left; margin-top: 30px; font-size: 0.9em;">
+                        <li>Establish dynamic risk assessment mechanisms.</li>
+                        <li>Balance technological standardization with personalized instruction.</li>
+                        <li>Mitigate critical thinking loss via "Cognitive Paradox" management.</li>
+                    </ul>
+                    <div style="margin-top: 60px;">
+                        <h3>Thank You!</h3>
+                        <p style="font-size: 0.7em; opacity: 0.8;">Questions & Discussion</p>
+                    </div>
+                </div>
+
+                <aside class="notes">
+                    (6:30-7:30)
+                    "In conclusion, my research is not just about whether we should use AI agents—they are already here. It’s about how we use them. By analyzing OpenClaw through this mixed-method lens, I hope to provide a roadmap for universities to move from simple penetration to deep, ethical integration. Thank you for your time, and I look forward to your questions."
+                </aside>
+            </section>
+
+        </div>
+        
+        <div class="slide-footer">AI Agents in Higher Education | Research Background & Methodology</div>
+    </div>
+
+    <!-- Reveal.js Library and Plugins -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/notes/notes.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/highlight/highlight.min.js"></script>
+
+    <script>
+        // Initialize Reveal.js
+        Reveal.initialize({
+            // FIX: Disable hash and history to avoid SecurityError: Blocked attempt to use history.replaceState()
+            // This happens because the app runs in a sandboxed iframe with a blob or different domain.
+            hash: false, 
+            history: false,
+            
+            controls: true,
+            progress: true,
+            center: true,
+            transition: 'slide',
+            plugins: [ RevealHighlight, RevealNotes ],
+            
+            defaultTiming: 60,
+            width: 1280,
+            height: 720,
+            margin: 0.05,
+            minScale: 0.2,
+            maxScale: 2.0
+        });
+
+        window.addEventListener('resize', () => {
+            Reveal.layout();
+        });
+    </script>
+</body>
+</html>

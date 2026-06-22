@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# VS Code
+.vscode/
+
+# MATLAB
+*.m~
+*.mat
+.matlab_check.mv2
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Archives
+*.zip
+
+# Misc
+types.json
